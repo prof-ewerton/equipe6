@@ -1,10 +1,15 @@
+from services.serviceRobo import ServiceRobo
 from services.missao_service import MissaoService
 from services.fabricante_service import FabricanteService
 from services.serviceRobo import ServiceRobo
 
 class Ui:
 
+<<<<<<< HEAD
     def __init__(self, missao_service: MissaoService, fabricante_service: FabricanteService, serviceRobo: ServiceRobo):
+=======
+    def __init__(self, serviceRobo: ServiceRobo, missao_service: MissaoService, fabricante_service: FabricanteService):
+>>>>>>> dev
 
         self.MENU_OPTIONS = [
             (1, "Robô", self.menu_entity_one),
@@ -12,6 +17,7 @@ class Ui:
             (3, "Missão", self.menu_entity_three),
         ]
         
+        self.serviceRobo = serviceRobo
         self.missao_service = missao_service
         self.fabricante_service = fabricante_service
         self.serviceRobo = serviceRobo
@@ -45,21 +51,21 @@ class Ui:
 
     def menu_entity_one(self):
         while True:
-            print("\n===== TEMA DA EQUIPE =====")
+            print("\n===== Império dos Robôs =====")
             print("== Robô ==")
 
             print("""
-                    1. Cadastrar Missão
+                    1. Cadastrar Robô
                     0. Voltar
                 """)
             opc = int(input("Escolha uma opção (digite o número): "))
-            
+                
             match opc:
                 case 1:
                     nome = input("Insira o nome: ")
                     anoFabricacao = int(input("Insira o ano de fabricação: "))
                     ligado = True if input("O robô está ligado? (s/n): ").lower() == "s" else False
-                    print("\nEscreva exatamente como mostrado, sem acentos ou caracteres especiais (ç)")
+                    print("\nEscreva exatamente como mostrado, sem acentos ou caracteres especiais")
                     modelo = input("Insira o modelo (OpenIA, Sonny2000, LG360): ")
                     
                     res = self.serviceRobo.create(
@@ -68,11 +74,12 @@ class Ui:
                         ligado=ligado,
                         modelo=modelo
                     )
-                    
-                    
+
                     print("[RESULTADO]: " + res)
+                
                 case 0:
                     break
+                
                 case _:
                     print("Opção inválida. Tente novamente.")
 

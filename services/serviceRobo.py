@@ -4,23 +4,20 @@ from database.robo_repository import RoboRepository
 class ServiceRobo:
     def __init__(self, repo: RoboRepository):
         self.repo = repo
-    
-    
+
     def create(self, nome: str, anoFabricacao: int, ligado: bool = False, modelo: str = "") -> int:
         nome, anoFabricacao = self._validar_robo(nome, anoFabricacao)
         
         if modelo not in ["OpenIA", "Sonny2000", "LG360"]:
             return "Categoria inválida"
         
-        robo = Robo(
-            nome=nome,
-            anoFabricacao=anoFabricacao,
-            ligado=ligado,
-            modelo=modelo,
-            )
+        robo = Robo(nome, anoFabricacao, ligado, modelo)
         
-        
-        return self.repo.criar(robo)
+        try:
+            self.repo.criar(robo)
+            return "Cadastro realizado com sucesso"
+        except Exception:
+            return "Erro na operação de cadastro"
     
     def _validar_robo(self, nome: str, anoFabricacao: int):
         nome = nome.strip()
