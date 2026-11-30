@@ -1,5 +1,7 @@
 from interface.ui import Ui
 from install import  install
+from database.robo_repository import RoboRepository
+from services.serviceRobo import ServiceRobo
 from database.missao_repository import MissaoRepository
 from services.missao_service import MissaoService
 from database.fabricante_repository import FabricanteRepository
@@ -10,6 +12,7 @@ def main():
     ui = Ui(
         missao_service=MissaoService(MissaoRepository()),
         fabricante_service=FabricanteService(FabricanteRepository())
+        serviceRobo=ServiceRobo(RoboRepository())
     )
     ui.show()
 

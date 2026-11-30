@@ -6,6 +6,7 @@ class Ui:
     def __init__(self, missao_service: MissaoService, fabricante_service: FabricanteService):
 
         self.MENU_OPTIONS = [
+            (1, "Robô", self.menu_entity_one),
             (2, "Fabricante", self.menu_entity_two),
             (3, "Missão", self.menu_entity_three),
         ]
@@ -42,7 +43,36 @@ class Ui:
 
     def menu_entity_one(self):
         print("\n===== TEMA DA EQUIPE =====")
-        print("= Entidade do Estudante ==")
+        print("== Robô ==")
+
+        print("""
+                1. Cadastrar Missão
+                0. Voltar
+            """)
+            opc = int(input("Escolha uma opção (digite o número): "))
+            
+            match opc:
+                case 1:
+                    nome = input("Insira o nome: ")
+                    anoFabricacao = int(input("Insira o ano de fabricação: "))
+                    ligado = True if input("O robô está ligado? (s/n): ").lower() == "s" else False
+                    print("\nEscreva exatamente como mostrado, sem acentos ou caracteres especiais (ç)")
+                    modelo = input("Insira o modelo (OpenIA, Sonny2000, LG360): ").lower()
+                    
+                    res = self.serviceRobo.create(
+                        nome=nome,
+                        anoFabricacao=anoFabricacao,
+                        ligado=ligado,
+                        modelo=modelo
+                    )
+                    
+                    
+                    print("[RESULTADO]: " + res)
+                case 0:
+                    break
+                case _:
+                    print("Opção inválida. Tente novamente.")
+
 
     def menu_entity_two(self):
         while True:
