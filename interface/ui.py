@@ -88,6 +88,7 @@ class Ui:
                         return
 
                     ligado = True if input("O robô está ligado? (s/n): ").lower() == "s" else False
+                    print(self.serviceRobo.sugestao())
                     modelo = input("Nova modelo: ")
                     
 

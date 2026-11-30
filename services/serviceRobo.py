@@ -34,4 +34,6 @@ class ServiceRobo:
             return f"Atualização com id {robo_id} concluida"
         except Exception as e:
             return f"{e}"
-    
+        
+    def sugestao(self):
+        return self.repo.sugestao()

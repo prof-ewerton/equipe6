@@ -38,6 +38,30 @@ class RoboRepository:
                     ),
                 )
             self.conn.commit()
-            return cur.rowcount>0
+        except Exception as e:
+            self.conn.rollback()
+            raise Exception(f"ERRO AO ATUALIZAR O BANCO: {e}")
+            
+    def sugestao(self):
+        try:
+            cur = self.conn.cursor()
+            cur.execute(
+            """
+            SELECT modelo
+            FROM robo
+            ORDER BY id
+            """
+            )
+            
+            linhas = cur.fetchall()
+            
+            return [
+                Robo(
+                    modelo=linha["modelo"],
+                    )
+                for linha in linhas
+                ]
+        
+            
         finally:
-            connection.close()
+            self.conn.commit()
