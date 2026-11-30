@@ -10,7 +10,7 @@ class ServiceRobo:
             return "Nome obrigatório"
         
         if modelo not in ["OpenIA", "Sonny2000", "LG360"]:
-            return "Categoria inválida"
+            return "Modelo inválido"
         
         if type(anoFabricacao) is not int:
             return ValueError("O ano de fabricação do robô deve ser um número inteiro.")
@@ -23,21 +23,10 @@ class ServiceRobo:
         except Exception:
             return "Erro na operação de cadastro"
     
-    def update(
-        self,
-        robo_id: int | None = None,
-        nome: str = "",
-        anoFabricacao: int = 0,
-        ligado: bool = False,
-        modelo: str = ""
-        ) -> bool:
-        
-        robo = Robo(
-            robo_id=robo_id,
-            nome=nome,
-            anoFabricacao=anoFabricacao,
-            ligado=ligado,
-            modelo=modelo,
-            )
-        return self.repo.update(robo)
+    def update(self, robo_id, nome, anoFabricacao, ligado, modelo) -> bool:
+        try:
+            self.repo.update(robo_id)
+            return f"Atualização com id {robo_id} concluida"
+        except Exception as e:
+            return f"{e}"
     

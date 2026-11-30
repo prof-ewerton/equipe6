@@ -49,12 +49,9 @@ class Ui:
             print("== Robô ==")
 
             print("""
-                    1. Cadastrar Robô
-<<<<<<< HEAD
-=======
-                    2. Alterar dados de Robô
->>>>>>> carolina/feat/alterar-registro
-                    0. Voltar
+            1. Cadastrar Robô
+            2. Alterar dados de Robô
+            0. Voltar
                 """)
             opc = int(input("Escolha uma opção (digite o número): "))
                 
