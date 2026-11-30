@@ -51,6 +51,7 @@ class Ui:
             
             print("""
 1. Cadastrar Fabricante
+2. Pesquisar Registro
 0. Voltar
             """)
             opc = int(input("Escolha uma opção (digite o número): "))
@@ -69,6 +70,15 @@ class Ui:
                         ativo=ativo,
                         tecnologia=tecnologia
                     )
+                case 2:
+                    fabricante = self.services.list()
+                    if not fabricante:
+                        print("Não há fabricante cadastro.")
+                    else :
+                        print("-- Lista de fabricante --")
+                        for f in fabricante:
+                            situacao = "ativo" if f.ativo else "Não esta ativo"
+                            print(f"ID: {f.id} | Nome: {f.nome} | quantidadeRobos: {f.quantidadeRobos} | Ativo: {situacao} | Tecnologia: {f.tecnologia} ")
                     
                     print("[RESULTADO]: " + res)
                 case 0:

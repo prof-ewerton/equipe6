@@ -28,7 +28,7 @@ class FabricanteService:
             return "Erro na operação de cadastro"
         
     def list(self):
-        return self.repository.find_all()
+        return self.repo.find_all()
         
         
 
