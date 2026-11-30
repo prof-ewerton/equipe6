@@ -31,3 +31,22 @@ class ServiceRobo:
             return ValueError("O ano de fabricação do robô deve ser um número inteiro.")
         
         return nome, anoFabricacao
+    
+    def update(
+        self,
+        robo_id: int,
+        nome: str,
+        anoFabricacao: int,
+        ligado: bool = False,
+        modelo: str = ""
+        ) -> bool:
+        
+        robo = Robo(
+            robo_id=robo_id,
+            nome=nome,
+            anoFabricacao=anoFabricacao,
+            ligado=ligado,
+            modelo=modelo,
+            )
+        return self.robo_repository.update(robo)
+    
