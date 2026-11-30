@@ -2,26 +2,31 @@ from entities.robo import Robo
 from database.robo_repository import RoboRepository
 
 class ServiceRobo:
+    TECNOLOGIAS_PERMITIDAS = ["OpenIA", "Sonny2000", "LG360"]
+    
     def __init__(self, repo: RoboRepository):
         self.repo = repo
     
-    def criar(self, nome, anoFabricaco, ligado, modelo) -> str:
-        if nome.strip() == "" or nome is None:
+    def criar(self, nome: str, anoFabricacao: int, ligado: bool, modelo: str) -> str:
+        if nome is None or nome.strip() == "":
             return "Nome obrigatório"
-        
-        if modelo not in ["OpenIA", "Sonny2000", "LG360"]:
+
+        if modelo not in self.TECNOLOGIAS_PERMITIDAS:
             return "Modelo inválido"
-        
-        if type(anoFabricacao) is not int:
-            return ValueError("O ano de fabricação do robô deve ser um número inteiro.")
-        
-        robo = Robo(nome, anoFabricacao, ligado, modelo)
-        
+
+        robo = Robo(
+            nome=nome.strip(),
+            anoFabricacao=anoFabricacao,
+            ligado=ligado,
+            modelo=modelo
+        )
+
         try:
             self.repo.criar(robo)
             return "Cadastro realizado com sucesso"
         except Exception:
             return "Erro na operação de cadastro"
+
     
     def update(self, robo_id, nome, anoFabricacao, ligado, modelo) -> bool:
         try:
