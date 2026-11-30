@@ -1,9 +1,10 @@
 from services.missao_service import MissaoService
 from services.fabricante_service import FabricanteService
+from services.serviceRobo import ServiceRobo
 
 class Ui:
 
-    def __init__(self, missao_service: MissaoService, fabricante_service: FabricanteService):
+    def __init__(self, missao_service: MissaoService, fabricante_service: FabricanteService, serviceRobo: ServiceRobo):
 
         self.MENU_OPTIONS = [
             (1, "Robô", self.menu_entity_one),
@@ -13,6 +14,7 @@ class Ui:
         
         self.missao_service = missao_service
         self.fabricante_service = fabricante_service
+        self.serviceRobo = serviceRobo
 
     def show(self):
         while True:
@@ -42,13 +44,14 @@ class Ui:
                 print("Opção inválida. Tente novamente.")
 
     def menu_entity_one(self):
-        print("\n===== TEMA DA EQUIPE =====")
-        print("== Robô ==")
+        while True:
+            print("\n===== TEMA DA EQUIPE =====")
+            print("== Robô ==")
 
-        print("""
-                1. Cadastrar Missão
-                0. Voltar
-            """)
+            print("""
+                    1. Cadastrar Missão
+                    0. Voltar
+                """)
             opc = int(input("Escolha uma opção (digite o número): "))
             
             match opc:
