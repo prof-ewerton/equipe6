@@ -11,7 +11,7 @@ def main():
     install()
     ui = Ui(
         missao_service=MissaoService(MissaoRepository()),
-        fabricante_service=FabricanteService(FabricanteRepository())
+        fabricante_service=FabricanteService(FabricanteRepository()),
         serviceRobo=ServiceRobo(RoboRepository())
     )
     ui.show()
