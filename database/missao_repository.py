@@ -47,4 +47,4 @@ class MissaoRepository:
             return True
         except Exception:
             self.conn.rollback()
-            return False 
+            return False
