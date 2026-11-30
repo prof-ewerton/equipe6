@@ -1,14 +1,17 @@
 from services.missao_service import MissaoService
+from services.fabricante_service import FabricanteService
 
 class Ui:
 
-    def __init__(self, missao_service: MissaoService):
+    def __init__(self, missao_service: MissaoService, fabricante_service: FabricanteService):
 
         self.MENU_OPTIONS = [
+            (2, "Fabricante", self.menu_entity_two),
             (3, "Missão", self.menu_entity_three),
         ]
         
         self.missao_service = missao_service
+        self.fabricante_service = fabricante_service
 
     def show(self):
         while True:
@@ -40,6 +43,38 @@ class Ui:
     def menu_entity_one(self):
         print("\n===== TEMA DA EQUIPE =====")
         print("= Entidade do Estudante ==")
+
+    def menu_entity_two(self):
+        while True:
+            print("\n===== Império dos Robôs =====")
+            print("= Fabricante ==")
+            
+            print("""
+1. Cadastrar Fabricante
+0. Voltar
+            """)
+            opc = int(input("Escolha uma opção (digite o número): "))
+            
+            match opc:
+                case 1:
+                    nome = input("Insira o nome: ")
+                    quantidade_robos = int(input("Insira a quantidade de robôs: "))
+                    ativo = True if input("O fabricante está ativo? (s/N): ").lower() == "s" else False
+                    print("\nEscreva exatamente como mostrado, sem acentos ou caracteres especiais (ç)")
+                    tecnologia = input("Insira a tecnologia (ia, nanotecnologia, mecanica): ")
+                    
+                    res = self.fabricante_service.criar(
+                        nome=nome,
+                        quantidadeRobos=quantidade_robos,
+                        ativo=ativo,
+                        tecnologia=tecnologia
+                    )
+                    
+                    print("[RESULTADO]: " + res)
+                case 0:
+                    break
+                case _:
+                    print("Opção inválida. Tente novamente.")
         
     def menu_entity_three(self):
         while True:
