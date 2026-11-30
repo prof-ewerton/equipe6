@@ -35,6 +35,40 @@ class MissaoRepository:
             self.conn.rollback()
             raise Exception(f"ERRO AO EXCLUIR DO BANCO: {e}")
         
+    def excluir_varios(self, criterio: str | bool | int):
+        try:
+            cur = self.conn.cursor()
+            
+            if isinstance(criterio, str):
+                cur.execute(f"delete from missao where categoria = '{criterio}'")
+            elif isinstance(criterio, bool):
+                cur.execute(f"delete from missao where concluida = {criterio}")
+            elif isinstance(criterio, int):
+                cur.execute(f"delete from missao where duracao > {criterio}")
+                
+            self.conn.commit()
+        except Exception as e:
+            self.conn.rollback()
+            raise Exception(f"ERRO AO EXCLUIR VARIOS DO BANCO: {e}")
+    
+    def verifica_qtd(self, criterio):
+        try:
+            cur = self.conn.cursor()
+            
+            if isinstance(criterio, str):
+                cur.execute(f"select * from missao where categoria = '{criterio}'")
+            elif isinstance(criterio, bool):
+                cur.execute(f"select * from missao where concluida = {criterio}")
+            elif isinstance(criterio, int):
+                cur.execute(f"select * from missao where duracao > {criterio}")
+                
+            self.conn.commit()
+            
+            return len(cur.fetchall())
+        except Exception:
+            self.conn.rollback()
+            raise Exception()
+    
     def _verifica_existencia(self, missao_id):
         try:
             cur = self.conn.cursor()

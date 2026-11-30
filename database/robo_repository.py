@@ -25,7 +25,7 @@ class RoboRepository:
             cur = self.conn.cursor()
             cur.execute(
                 """
-                UPDATE robos
+                UPDATE robo
                 SET nome = ?, anoFabricacao = ?, ligado = ?, modelo = ?
                 WHERE id = ?
                 """,

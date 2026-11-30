@@ -27,7 +27,6 @@ class ServiceRobo:
         except Exception:
             return "Erro na operação de cadastro"
 
-    
     def update(self, robo_id, nome, anoFabricacao, ligado, modelo) -> bool:
         try:
             self.repo.update(robo_id)

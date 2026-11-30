@@ -1,6 +1,7 @@
 from services.serviceRobo import ServiceRobo
 from services.missao_service import MissaoService
 from services.fabricante_service import FabricanteService
+from services.serviceRobo import ServiceRobo
 
 class Ui:
 
@@ -61,15 +62,15 @@ class Ui:
                     anoFabricacao = int(input("Insira o ano de fabricação: "))
                     ligado = True if input("O robô está ligado? (s/n): ").lower() == "s" else False
                     print("\nEscreva exatamente como mostrado, sem acentos ou caracteres especiais (ç)")
-                    modelo = input("Insira o modelo (OpenIA, Sonny2000, LG360): ").lower()
-                        
+                    modelo = input("Insira o modelo (OpenIA, Sonny2000, LG360): ")
+                    
                     res = self.serviceRobo.criar(
-                            nome=nome,
-                            anoFabricacao=anoFabricacao,
-                            ligado=ligado,
-                            modelo=modelo
-                        )    
-                        
+                        nome=nome,
+                        anoFabricacao=anoFabricacao,
+                        ligado=ligado,
+                        modelo=modelo
+                    )
+
                     print("[RESULTADO]: " + res)
                     
                 case 2:
@@ -159,6 +160,8 @@ class Ui:
             
             print("""
 1. Cadastrar Missão
+2. Excluir Missão
+3. Excluir Missões (em lote)
 0. Voltar
             """)
             opc = int(input("Escolha uma opção (digite o número): "))
@@ -196,6 +199,23 @@ class Ui:
                     else:
                         print("Operação cancelada")
                         continue
+                    
+                case 3:
+                    res = None
+                    opc = input("Critério utilizado (categoria, concluida, duracao): ")
+                    match opc:
+                        case "categoria":
+                            c = input("Valor: ")
+                            res = self.missao_service.excluir_varios(c)
+                        case "concluida":
+                            c = bool(input("Valor: "))
+                            res = self.missao_service.excluir_varios(c)
+                        case "duracao":
+                            c = int(input("Valor: "))
+                            res = self.missao_service.excluir_varios(c)
+                            
+                    print(res)
+                    continue 
                 case 0:
                     break
                 case _:
