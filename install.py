@@ -5,7 +5,7 @@ def install():
         conn = get_db_connection()
         cur = conn.cursor()
                 
-        # Entidade Missão
+        # Entidade Missãoo
         cur.execute("""
             CREATE TABLE IF NOT EXISTS missao (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -19,22 +19,23 @@ def install():
         # Entidade Robô
         cur.execute("""
                 CREATE TABLE IF NOT EXISTS robos (
-                    id INTERGER PRIMARY KEY AUTOINCREMENT,
+                    id INTEGER PRIMARY KEY AUTOINCREMENT,
                     nome TEXT NOT NULL,
                     anoFabricacao INTEGER NOT NULL,
                     ligado BOOLEAN NOT NULL DEFAULT FALSE,
-                    modelo TEXT NOT NULL DEFAULT '',
+                    modelo TEXT NOT NULL DEFAULT ''
 
                 )
             """)
         
         # Entidade Fabricante
+        cur.execute("DROP TABLE IF EXISTS fabricante")
         cur.execute("""
             CREATE TABLE IF NOT EXISTS fabricante(
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 nome TEXT NOT NULL,
-                quantidadeRobos INT,
-                ativo INTEGER NOT NULL DEFAULT 0,
+                quantidadeRobos INT NOT NULL DEFAULT 0,
+                ativo BOOLEAN NOT NULL DEFAULT FALSE,
                 tecnologia TEXT NOT NULL
                 )
             """)
@@ -46,10 +47,10 @@ def install():
         robos_ct = cur.fetchone()[0]
         cur.execute("SELECT COUNT(*) FROM fabricante")
         fabricante_ct = cur.fetchone()[0]
-        if missao_ct != 0 or robos_ct != 0 or fabricante_ct != 0:
+        if missao_ct != 0 or robos_ct != 0:
             cur.execute("DELETE FROM missao")
             cur.execute("DELETE FROM robos")
-            cur.execute("DELETE FROM fabricante")
+            
             
         cur.executemany("""
             INSERT INTO missao (nome, duracao, concluida, categoria)
@@ -74,22 +75,24 @@ def install():
         ])
         
         cur.executemany("""
-            INSERT INTO robos (nome, quantidadeRobos, ativo, tecnologia)
+            INSERT INTO fabricante (nome, quantidadeRobos, ativo, tecnologia)
             VALUES (?, ?, ?, ?)
-        """, [(
-            ("factory", 2, 0, "rapida"),
-            ("mercedes", 4, 0, "tecnologia com ia"),
-            ("toyota", 3, 0, "super tecnologia"),
-            ("mercedes", 4, 0, "tecnologia com ia"),
-            ("arco vita", 5, 0, "ultima geracao")
-        )])
+        """, [
+            ("factory", 2, True, "ia"),
+            ("mercedes", 4, True, "mecanica"),
+            ("toyota", 3, False, "nanotecnologia"),
+            ("mercedes", 4, True, "ia"),
+            ("arco vita", 5, False, "mecanica")
+        ])
         
         conn.commit()
         
     except Exception:
         conn.rollback()
+        
     finally:
         conn.close()
     
 if __name__ == "__main__":
     install()
+

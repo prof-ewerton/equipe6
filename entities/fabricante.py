@@ -1,5 +1,5 @@
 class Fabricante:
-    def __init__(self, id = None, nome: str = "", quantidadeRobos: int= 0, ativo= False, tecnologia: str= ""):
+    def __init__(self, nome: str = "", quantidadeRobos: int = 0, ativo: bool = False, tecnologia: str = "", id: int = None):
         self.id = id
         self.nome = nome
         self.quantidadeRobos = quantidadeRobos
