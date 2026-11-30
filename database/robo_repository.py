@@ -26,7 +26,7 @@ class RoboRepository:
         try:
             cursor = connection.execute(
                 """
-                UPDATE robos
+                UPDATE robo
                 SET nome = ?, anoFabricacao = ?, ligado = ?, modelo = ?
                 WHERE id = ?
                 """,
