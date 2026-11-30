@@ -26,4 +26,9 @@ class FabricanteService:
             return "Cadastro realizado com sucesso"
         except Exception:
             return "Erro na operação de cadastro"
+        
+    def list(self):
+        return self.repository.find_all()
+        
+        
 
