@@ -5,11 +5,7 @@ from services.serviceRobo import ServiceRobo
 
 class Ui:
 
-<<<<<<< HEAD
-    def __init__(self, missao_service: MissaoService, fabricante_service: FabricanteService, serviceRobo: ServiceRobo):
-=======
     def __init__(self, serviceRobo: ServiceRobo, missao_service: MissaoService, fabricante_service: FabricanteService):
->>>>>>> dev
 
         self.MENU_OPTIONS = [
             (1, "Robô", self.menu_entity_one),
@@ -20,7 +16,6 @@ class Ui:
         self.serviceRobo = serviceRobo
         self.missao_service = missao_service
         self.fabricante_service = fabricante_service
-        self.serviceRobo = serviceRobo
 
     def show(self):
         while True:
