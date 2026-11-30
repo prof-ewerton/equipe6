@@ -1,0 +1,29 @@
+from database.fabricante_repository import FabricanteRepository
+from entities.fabricante import Fabricante
+
+class FabricanteService:
+    TECNOLOGIAS_PERMITIDAS = ["ia", "nanotecnologia", "mecanica"]
+
+    def __init__(self, repo: FabricanteRepository):
+        self.repo = repo
+
+    def criar(self, nome: str, quantidadeRobos: int, ativo: bool, tecnologia: str) -> str:
+        if nome is None or nome.strip() == "":
+            return "Nome obrigatório"
+
+        if tecnologia not in self.TECNOLOGIAS_PERMITIDAS:
+            return "Tecnologia inválida"
+
+        fabricante = Fabricante(
+            nome=nome.strip(),
+            quantidadeRobos=quantidadeRobos,
+            ativo=ativo,
+            tecnologia=tecnologia
+        )
+
+        try:
+            self.repo.criar(fabricante)
+            return "Cadastro realizado com sucesso"
+        except Exception:
+            return "Erro na operação de cadastro"
+
