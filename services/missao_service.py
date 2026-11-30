@@ -20,21 +20,12 @@ class MissaoService:
         except Exception:
             return "Erro na operação de cadastro"
         
-    def update(
-        self,
-        missao_id: int | None = None,
-        nome: str = "",
-        duracao: int = 0,
-        concluida: bool = False,
-        categoria: str = ""
-        ) -> bool:
+    def excluir(self, missao_id):
+        if missao_id is None:
+            return "Id obrigatório"
         
-        missao = Missao(
-            missao_id=missao_id,
-            nome=nome,
-            duracao=duracao,
-            concluida=concluida,
-            categoria=categoria,
-            )
-        return self.missao_repository.update(missao)
-    
+        try:
+            self.repo.excluir(missao_id)
+            return f"Registro com id {missao_id} excluído com sucesso"
+        except Exception as e:
+            return f"{e}"
