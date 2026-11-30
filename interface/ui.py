@@ -60,7 +60,7 @@ class Ui:
                     anoFabricacao = int(input("Insira o ano de fabricação: "))
                     ligado = True if input("O robô está ligado? (s/n): ").lower() == "s" else False
                     print("\nEscreva exatamente como mostrado, sem acentos ou caracteres especiais (ç)")
-                    modelo = input("Insira o modelo (OpenIA, Sonny2000, LG360): ").lower()
+                    modelo = input("Insira o modelo (OpenIA, Sonny2000, LG360): ")
                     
                     res = self.serviceRobo.create(
                         nome=nome,

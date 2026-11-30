@@ -6,7 +6,7 @@ class ServiceRobo:
         self.repo = repo
     
     
-    def create(self, nome: str, anoFabricaco: int, ligado: bool = False, modelo: str = "") -> int:
+    def create(self, nome: str, anoFabricacao: int, ligado: bool = False, modelo: str = "") -> int:
         nome, anoFabricacao = self._validar_robo(nome, anoFabricacao)
         
         if modelo not in ["OpenIA", "Sonny2000", "LG360"]:
@@ -20,7 +20,7 @@ class ServiceRobo:
             )
         
         
-        return self.create(robo)
+        return self.repo.criar(robo)
     
     def _validar_robo(self, nome: str, anoFabricacao: int):
         nome = nome.strip()
@@ -34,9 +34,9 @@ class ServiceRobo:
     
     def update(
         self,
-        robo_id: int | None = None,
         nome: str,
         anoFabricacao: int,
+        robo_id: int | None = None,
         ligado: bool = False,
         modelo: str = ""
         ) -> bool:
@@ -48,5 +48,5 @@ class ServiceRobo:
             ligado=ligado,
             modelo=modelo,
             )
-        return self.robo_repository.update(robo)
+        return self.repo.update(robo)
     
