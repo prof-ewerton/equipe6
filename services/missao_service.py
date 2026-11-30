@@ -20,6 +20,9 @@ class MissaoService:
         except Exception:
             return "Erro na operação de cadastro"
         
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
     def update(
         self,
         missao_id: int | None = None,
@@ -38,3 +41,18 @@ class MissaoService:
             )
         return self.missao_repository.update(missao)
     
+=======
+>>>>>>> 959898d0cdd4462b335c7c646f9f4354dfcda330
+    def excluir(self, missao_id):
+        if missao_id is None:
+            return "Id obrigatório"
+        
+        try:
+            self.repo.excluir(missao_id)
+            return f"Registro com id {missao_id} excluído com sucesso"
+        except Exception as e:
+            return f"{e}"
+<<<<<<< HEAD
+=======
+>>>>>>> muliroZ/feat/excluir-registro
+>>>>>>> 959898d0cdd4462b335c7c646f9f4354dfcda330

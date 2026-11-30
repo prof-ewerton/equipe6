@@ -138,6 +138,23 @@ class Ui:
                     )
                     
                     print("[RESULTADO]: " + res)
+                    
+                case 2:
+                    missao_id = int(input("Insira o ID: "))
+                    if missao_id is None:
+                        print("Id não informado")
+                        continue
+                    
+                    print(f"A missao de ID {missao_id} será excluída, deseja continuar?")
+                    opc = input("(s/N): ").strip().lower()
+                    
+                    if opc == "s":
+                        res = self.missao_service.excluir(missao_id)
+                        print(f"[RESULTADO]: " + res)
+                        
+                    else:
+                        print("Operação cancelada")
+                        continue
                 case 0:
                     break
                 case _:
