@@ -20,11 +20,10 @@ class RoboRepository:
             raise Exception("ERRO AO CRIAR NO BANCO")
         
         
-    def update(self, robo: Robo) -> bool:
-        connection = get_db_connection()
-        
+    def update(self, robo: Robo) -> bool: 
         try:
-            cursor = connection.execute(
+            cur = self.conn.cursor()
+            cur.execute(
                 """
                 UPDATE robo
                 SET nome = ?, anoFabricacao = ?, ligado = ?, modelo = ?
@@ -38,7 +37,7 @@ class RoboRepository:
                     robo.id
                     ),
                 )
-            connection.commit()
-            return cursor.rowcount>0
+            self.conn.commit()
+            return cur.rowcount>0
         finally:
             connection.close()
