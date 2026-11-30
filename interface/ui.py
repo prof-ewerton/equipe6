@@ -1,9 +1,10 @@
+from services.serviceRobo import ServiceRobo
 from services.missao_service import MissaoService
 from services.fabricante_service import FabricanteService
 
 class Ui:
 
-    def __init__(self, missao_service: MissaoService, fabricante_service: FabricanteService):
+    def __init__(self, serviceRobo: ServiceRobo, missao_service: MissaoService, fabricante_service: FabricanteService):
 
         self.MENU_OPTIONS = [
             (1, "Robô", self.menu_entity_one),
@@ -11,6 +12,7 @@ class Ui:
             (3, "Missão", self.menu_entity_three),
         ]
         
+        self.serviceRobo = serviceRobo
         self.missao_service = missao_service
         self.fabricante_service = fabricante_service
 
@@ -42,15 +44,16 @@ class Ui:
                 print("Opção inválida. Tente novamente.")
 
     def menu_entity_one(self):
-        print("\n===== TEMA DA EQUIPE =====")
-        print("== Robô ==")
+        while True:
+            print("\n===== Império dos Robôs =====")
+            print("== Robô ==")
 
-        print("""
-                1. Cadastrar Missão
-                0. Voltar
-            """)
+            print("""
+                    1. Cadastrar Robô
+                    0. Voltar
+                """)
             opc = int(input("Escolha uma opção (digite o número): "))
-            
+                
             match opc:
                 case 1:
                     nome = input("Insira o nome: ")
@@ -58,18 +61,20 @@ class Ui:
                     ligado = True if input("O robô está ligado? (s/n): ").lower() == "s" else False
                     print("\nEscreva exatamente como mostrado, sem acentos ou caracteres especiais (ç)")
                     modelo = input("Insira o modelo (OpenIA, Sonny2000, LG360): ").lower()
-                    
-                    res = self.serviceRobo.create(
-                        nome=nome,
-                        anoFabricacao=anoFabricacao,
-                        ligado=ligado,
-                        modelo=modelo
-                    )
-                    
-                    
+                        
+                    res = self.serviceRobo.criar(
+                            nome=nome,
+                            anoFabricacao=anoFabricacao,
+                            ligado=ligado,
+                            modelo=modelo
+                        )
+                        
+                        
                     print("[RESULTADO]: " + res)
+                
                 case 0:
                     break
+                
                 case _:
                     print("Opção inválida. Tente novamente.")
 
