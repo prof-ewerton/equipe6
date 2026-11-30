@@ -50,6 +50,10 @@ class Ui:
 
             print("""
                     1. Cadastrar Robô
+<<<<<<< HEAD
+=======
+                    2. Alterar dados de Robô
+>>>>>>> carolina/feat/alterar-registro
                     0. Voltar
                 """)
             opc = int(input("Escolha uma opção (digite o número): "))
@@ -67,10 +71,49 @@ class Ui:
                             anoFabricacao=anoFabricacao,
                             ligado=ligado,
                             modelo=modelo
-                        )
-                        
+                        )    
                         
                     print("[RESULTADO]: " + res)
+                    
+                case 2:
+                    try:
+                        robo_id = int(input("ID do Robô que deseja editar: "))
+                    except ValueError:
+                        print("Digite um ID inteiro.")
+                        return
+
+                    nome = input("Novo nome: ")
+
+                    try:
+                        anoFabricacao = int(input("Novo ano de fabricação: "))
+                    except ValueError:
+                        print("O ano deve ser um número inteiro.")
+                        return
+
+                    ligado = True if input("O robô está ligado? (s/n): ").lower() == "s" else False
+                    modelo = input("Nova modelo: ")
+                    
+
+                    try:
+                        atualizado = self.serviceRobo.update(
+                            robo_id=robo_id,
+                            nome=nome,
+                            anoFabricacao=anoFabricacao,
+                            ligado=ligado,
+                            modelo=modelo,
+                        )
+                    except ValueError as erro:
+                        print(erro)
+                        return
+                    except OverflowError:
+                        print("O ID ou o ano informado está fora do intervalo aceito.")
+                        return
+
+                    if atualizado:
+                        print("Robô atualizado com sucesso!")
+                    else:
+                        print("Robô não encontrado.")
+                    
                 
                 case 0:
                     break

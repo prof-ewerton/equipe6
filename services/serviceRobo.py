@@ -5,13 +5,15 @@ class ServiceRobo:
     def __init__(self, repo: RoboRepository):
         self.repo = repo
     
-    
     def criar(self, nome, anoFabricaco, ligado, modelo) -> str:
         if nome.strip() == "" or nome is None:
             return "Nome obrigatório"
         
         if modelo not in ["OpenIA", "Sonny2000", "LG360"]:
             return "Categoria inválida"
+        
+        if type(anoFabricacao) is not int:
+            return ValueError("O ano de fabricação do robô deve ser um número inteiro.")
         
         robo = Robo(nome, anoFabricacao, ligado, modelo)
         
@@ -24,8 +26,8 @@ class ServiceRobo:
     def update(
         self,
         robo_id: int | None = None,
-        nome: str,
-        anoFabricacao: int,
+        nome: str = "",
+        anoFabricacao: int = 0,
         ligado: bool = False,
         modelo: str = ""
         ) -> bool:
@@ -37,5 +39,5 @@ class ServiceRobo:
             ligado=ligado,
             modelo=modelo,
             )
-        return self.robo_repository.update(robo)
+        return self.repo.update(robo)
     
