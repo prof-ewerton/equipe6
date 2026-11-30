@@ -18,7 +18,7 @@ def install():
         
         # Entidade Robô
         cur.execute("""
-                CREATE TABLE IF NOT EXISTS robos (
+                CREATE TABLE IF NOT EXISTS robo (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
                     nome TEXT NOT NULL,
                     anoFabricacao INTEGER NOT NULL,

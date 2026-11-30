@@ -21,6 +21,7 @@ class FabricanteRepository:
         except Exception:
              self.conn.rollback()
              raise Exception("ERRO AO CRIAR FABRICANTE NO BANCO")
+
             
     def find_all(self):        
         try:
@@ -48,3 +49,4 @@ class FabricanteRepository:
             
     
             
+

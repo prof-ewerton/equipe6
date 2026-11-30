@@ -19,3 +19,14 @@ class MissaoService:
             return "Cadastro realizado com sucesso"
         except Exception:
             return "Erro na operação de cadastro"
+        
+    def excluir(self, missao_id):
+        if missao_id is None:
+            return "Id obrigatório"
+        
+        try:
+            self.repo.excluir(missao_id)
+            return f"Registro com id {missao_id} excluído com sucesso"
+        except Exception as e:
+            return f"{e}"
+
