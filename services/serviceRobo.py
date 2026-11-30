@@ -23,11 +23,21 @@ class ServiceRobo:
         except Exception:
             return "Erro na operação de cadastro"
     
+    def _validar_robo(self, nome: str, anoFabricacao: int):
+        nome = nome.strip()
+        
+        if not nome:
+            return ValueError("O nome do robô é obrigatório.")
+        if type(anoFabricacao) is not int:
+            return ValueError("O ano de fabricação do robô deve ser um número inteiro.")
+        
+        return nome, anoFabricacao
+    
     def update(
         self,
+        nome: str,
+        anoFabricacao: int,
         robo_id: int | None = None,
-        nome: str = "",
-        anoFabricacao: int = 0,
         ligado: bool = False,
         modelo: str = ""
         ) -> bool:

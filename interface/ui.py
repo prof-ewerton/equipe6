@@ -1,6 +1,7 @@
 from services.serviceRobo import ServiceRobo
 from services.missao_service import MissaoService
 from services.fabricante_service import FabricanteService
+from services.serviceRobo import ServiceRobo
 
 class Ui:
 
@@ -50,10 +51,7 @@ class Ui:
 
             print("""
                     1. Cadastrar Robô
-<<<<<<< HEAD
-=======
                     2. Alterar dados de Robô
->>>>>>> carolina/feat/alterar-registro
                     0. Voltar
                 """)
             opc = int(input("Escolha uma opção (digite o número): "))
@@ -64,15 +62,15 @@ class Ui:
                     anoFabricacao = int(input("Insira o ano de fabricação: "))
                     ligado = True if input("O robô está ligado? (s/n): ").lower() == "s" else False
                     print("\nEscreva exatamente como mostrado, sem acentos ou caracteres especiais (ç)")
-                    modelo = input("Insira o modelo (OpenIA, Sonny2000, LG360): ").lower()
-                        
+                    modelo = input("Insira o modelo (OpenIA, Sonny2000, LG360): ")
+                    
                     res = self.serviceRobo.criar(
-                            nome=nome,
-                            anoFabricacao=anoFabricacao,
-                            ligado=ligado,
-                            modelo=modelo
-                        )    
-                        
+                        nome=nome,
+                        anoFabricacao=anoFabricacao,
+                        ligado=ligado,
+                        modelo=modelo
+                    )
+
                     print("[RESULTADO]: " + res)
                     
                 case 2:

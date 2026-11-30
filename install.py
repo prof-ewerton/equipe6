@@ -4,6 +4,10 @@ def install():
     try:
         conn = get_db_connection()
         cur = conn.cursor()
+        
+        cur.execute("DROP TABLE IF EXISTS missao")
+        cur.execute("DROP TABLE IF EXISTS robo")
+        cur.execute("DROP TABLE IF EXISTS fabricante")
                 
         # Entidade Missãoo
         cur.execute("""
@@ -43,13 +47,14 @@ def install():
         
         cur.execute("SELECT COUNT(*) FROM missao")
         missao_ct = cur.fetchone()[0]
-        cur.execute("SELECT COUNT(*) FROM robos")
+        cur.execute("SELECT COUNT(*) FROM robo")
         robos_ct = cur.fetchone()[0]
         cur.execute("SELECT COUNT(*) FROM fabricante")
         fabricante_ct = cur.fetchone()[0]
-        if missao_ct != 0 or robos_ct != 0:
+        if missao_ct != 0 or robos_ct != 0 or fabricante_ct != 0:
             cur.execute("DELETE FROM missao")
-            cur.execute("DELETE FROM robos")
+            cur.execute("DELETE FROM robo")
+            cur.execute("DELETE FROM fabricante")
             
             
         cur.executemany("""
@@ -64,7 +69,7 @@ def install():
         ])
         
         cur.executemany("""
-            INSERT INTO robos (nome, anoFabricacao, ligado, modelo)
+            INSERT INTO robo (nome, anoFabricacao, ligado, modelo)
             VALUES (?, ?, ?, ?)
         """, [
             ("Rodolfo", 2002, False, "OpenIA"),
@@ -87,7 +92,8 @@ def install():
         
         conn.commit()
         
-    except Exception:
+    except Exception as e:
+        print(e)
         conn.rollback()
         
     finally:

@@ -29,4 +29,3 @@ class MissaoService:
             return f"Registro com id {missao_id} excluído com sucesso"
         except Exception as e:
             return f"{e}"
-
