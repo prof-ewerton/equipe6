@@ -15,19 +15,11 @@ class ServiceRobo:
         
         robo = Robo(nome, anoFabricacao, ligado, modelo)
         
-        
-<<<<<<< HEAD
-        return self.create(robo)
-    
-    def _validar_robo(self, nome: str, anoFabricacao: int):
-        nome = nome.strip()
-        
-        if not nome:
-            return ValueError("O nome do robô é obrigatório.")
-        if type(anoFabricacao) is not int:
-            return ValueError("O ano de fabricação do robô deve ser um número inteiro.")
-        
-        return nome, anoFabricacao
+        try:
+            self.repo.criar(robo)
+            return "Cadastro realizado com sucesso"
+        except Exception:
+            return "Erro na operação de cadastro"
     
     def update(
         self,
@@ -46,11 +38,4 @@ class ServiceRobo:
             modelo=modelo,
             )
         return self.robo_repository.update(robo)
-=======
-        try:
-            self.repo.criar(robo)
-            return "Cadastro realizado com sucesso"
-        except Exception:
-            return "Erro na operação de cadastro"
->>>>>>> carolina/fix/interface
     
