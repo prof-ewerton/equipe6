@@ -29,3 +29,27 @@ class MissaoService:
             return f"Registro com id {missao_id} excluído com sucesso"
         except Exception as e:
             return f"{e}"
+        
+    def excluir_varios(self, criterio):
+        try:
+            qtd = self.verifica_qtd(criterio)
+            if qtd < 0:
+                return "Erro ao excluir registros"
+            
+            print(f"Quantidade de registros a serem excluídos: {qtd}")
+            confirmacao = input("Deseja continuar (s/N): ").lower()
+            
+            if confirmacao == "s":
+                self.repo.excluir_varios(criterio)
+                return "Registros excluídos com sucesso"
+            
+            return "Operação cancelada"
+   
+        except Exception:
+            return "Erro ao excluir registros"
+        
+    def verifica_qtd(self, criterio):
+        try:
+            return self.repo.verifica_qtd(criterio)
+        except Exception:
+            return -1

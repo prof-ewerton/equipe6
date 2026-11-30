@@ -159,6 +159,8 @@ class Ui:
             
             print("""
 1. Cadastrar Missão
+2. Excluir Missão
+3. Excluir Missões (em lote)
 0. Voltar
             """)
             opc = int(input("Escolha uma opção (digite o número): "))
@@ -196,6 +198,23 @@ class Ui:
                     else:
                         print("Operação cancelada")
                         continue
+                    
+                case 3:
+                    res = None
+                    opc = input("Critério utilizado (categoria, concluida, duracao): ")
+                    match opc:
+                        case "categoria":
+                            c = input("Valor: ")
+                            res = self.missao_service.excluir_varios(c)
+                        case "concluida":
+                            c = bool(input("Valor: "))
+                            res = self.missao_service.excluir_varios(c)
+                        case "duracao":
+                            c = int(input("Valor: "))
+                            res = self.missao_service.excluir_varios(c)
+                            
+                    print(res)
+                    continue 
                 case 0:
                     break
                 case _:
