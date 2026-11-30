@@ -34,7 +34,7 @@ class ServiceRobo:
     
     def update(
         self,
-        robo_id: int,
+        robo_id: int | None = None,
         nome: str,
         anoFabricacao: int,
         ligado: bool = False,

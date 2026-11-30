@@ -19,3 +19,22 @@ class MissaoService:
             return "Cadastro realizado com sucesso"
         except Exception:
             return "Erro na operação de cadastro"
+        
+    def update(
+        self,
+        missao_id: int | None = None,
+        nome: str = "",
+        duracao: int = 0,
+        concluida: bool = False,
+        categoria: str = ""
+        ) -> bool:
+        
+        missao = Missao(
+            missao_id=missao_id,
+            nome=nome,
+            duracao=duracao,
+            concluida=concluida,
+            categoria=categoria,
+            )
+        return self.missao_repository.update(missao)
+    

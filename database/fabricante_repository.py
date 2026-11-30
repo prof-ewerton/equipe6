@@ -21,3 +21,29 @@ class FabricanteRepository:
         except Exception:
              self.conn.rollback()
              raise Exception("ERRO AO CRIAR FABRICANTE NO BANCO")
+
+
+
+    def update(self, fabricante: Fabricante) -> bool:
+        connection = get_db_connection()
+        
+        try:
+            cursor = connection.execute(
+                """
+                UPDATE fabricante
+                SET nome = ?, quantidadeRobos = ?, ativo = ?, tecnologia = ?
+                WHERE id = ?
+                """,
+                (
+                    fabricante.nome,
+                    fabricante.quantidadeRobos,
+                    fabricante.ativo,
+                    fabricante.tecnologia,
+                    fabricante.id
+                    ),
+                )
+        
+            connection.commit()
+            return cursor.rowcount>0
+        finally:
+            connection.close()

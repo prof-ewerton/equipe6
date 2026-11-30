@@ -18,3 +18,28 @@ class MissaoRepository:
         except Exception:
             self.conn.rollback()
             raise Exception("ERRO AO CRIAR NO BANCO")
+
+    
+    def update(self, missao: Missao) -> bool:
+        connection = get_db_connection()
+        
+        try:
+            cursor = connection.execute(
+                """
+                UPDATE missao
+                SET nome = ?, duracao = ?, concluida = ?, categoria = ?
+                WHERE id = ?
+                """,
+                (
+                    missao.nome,
+                    missao.duracao,
+                    missao.concluida,
+                    missao.categoria,
+                    missao.id
+                    ),
+                )
+        
+            connection.commit()
+            return cursor.rowcount>0
+        finally:
+            connection.close()

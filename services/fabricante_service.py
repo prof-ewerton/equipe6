@@ -27,3 +27,21 @@ class FabricanteService:
         except Exception:
             return "Erro na operação de cadastro"
 
+
+    def update(
+        self,
+        id: int = None,
+        nome: str = "",
+        quantidadeRobos: int = 0,
+        ativo: bool = False,
+        tecnologia: str = ""
+        ) -> bool:
+        
+        fabricante = Fabricante(
+            id = id,
+            nome=nome,
+            quantidadeRobos=quantidadeRobos,
+            ativo=ativo,
+            tecnologia=tecnologia,
+            )
+        return self.fabricante_repository.update(fabricante)
